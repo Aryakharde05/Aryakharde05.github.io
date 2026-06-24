@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Arya Kharde - Information Technology Engineer | AI & Data Science Enthusiast | Full-Stack Developer | Portfolio">
+    <meta name="keywords" content="Arya Kharde, IT Engineer, AI, Data Science, Machine Learning, Full-Stack Developer, Portfolio">
+    <meta name="author" content="Arya Kharde">
+    <title>Arya Kharde | IT Engineer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Space Grotesk', 'sans-serif'],
+                        body: ['DM Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg: #06060f;
+            --fg: #f8f7ff;
+            --muted: #a1a1c2;
+            --accent: #8b5cf6;
+            --accent-light: #a78bfa;
+            --card: rgba(16, 16, 42, 0.6);
+            --card-border: rgba(139, 92, 246, 0.15);
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+        html.light {
+            --bg: #f8f7ff;
+            --fg: #0a0a1a;
+            --muted: #5a5a7a;
+            --accent: #7c3aed;
+            --accent-light: #8b5cf6;
+            --card: rgba(255, 255, 255, 0.7);
+            --card-border: rgba(139, 92, 246, 0.2);
+            --glass: rgba(139, 92, 246, 0.04);
+            --glass-border: rgba(139, 92, 246, 0.12);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+        .glass {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+        }
+        .glass-light {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            pointer-events: none;
+            animation: blobFloat 8s ease-in-out infinite alternate;
+        }
+        .blob-1 { width: 400px; height: 400px; background: radial-gradient(circle, #7c3aed, transparent 70%); top: -100px; right: -100px; }
+        .blob-2 { width: 350px; height: 350px; background: radial-gradient(circle, #a78bfa, transparent 70%); bottom: -80px; left: -80px; animation-delay: -3s; }
+        .blob-3 { width: 250px; height: 250px; background: radial-gradient(circle, #6d28d9, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: -5s; }
+        html.light .blob { opacity: 0.15; }
+
+        @keyframes blobFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+            100% { transform: translate(10px, -10px) scale(1.02); }
+        }
+
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-left {
+            opacity: 0; transform: translateX(-40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-right {
+            opacity: 0; transform: translateX(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+        .reveal-scale {
+            opacity: 0; transform: scale(0.9);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-scale.active { opacity: 1; transform: scale(1); }
+
+        .skill-bar-fill { width: 0%; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+        .float { animation: float 4s ease-in-out infinite; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #a78bfa, #7c3aed, #c084fc);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        html.light .gradient-text {
+            background: linear-gradient(135deg, #6d28d9, #7c3aed, #5b21b6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        .project-card { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease; }
+        .project-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(124, 58, 237, 0.15); }
+        html.light .project-card:hover { box-shadow: 0 20px 60px rgba(124, 58, 237, 0.1); }
+
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+            background: var(--accent); transition: width 0.3s ease; border-radius: 1px;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        .timeline-line {
+            position: absolute; left: 20px; top: 0; bottom: 0; width: 2px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+        }
+        @media (min-width: 768px) { .timeline-line { left: 50%; transform: translateX(-50%); } }
+
+        .timeline-dot {
+            position: absolute; left: 12px; width: 18px; height: 18px; border-radius: 50%;
+            background: var(--accent); border: 3px solid var(--bg); box-shadow: 0 0 0 3px var(--accent); z-index: 2;
+            transition: background 0.5s ease, border-color 0.5s ease;
+        }
+        @media (min-width: 768px) { .timeline-dot { left: 50%; transform: translateX(-50%); } }
+
+        .btn-primary {
+            position: relative; overflow: hidden;
+            background: linear-gradient(135deg, #7c3aed, #8b5cf6); transition: all 0.3s ease;
+        }
+        .btn-primary::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); transition: left 0.5s ease;
+        }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover { box-shadow: 0 8px 30px rgba(124, 58, 237, 0.4); }
+
+        .btn-outline { border: 1.5px solid var(--accent); color: var(--accent); transition: all 0.3s ease; }
+        .btn-outline:hover { background: var(--accent); color: #fff; box-shadow: 0 8px 30px rgba(124, 58, 237, 0.3); }
+
+        .photo-ring { position: relative; display: inline-block; }
+        .photo-ring::before {
+            content: ''; position: absolute; inset: -4px; border-radius: 50%;
+            background: conic-gradient(from 0deg, #7c3aed, #a78bfa, #c084fc, #7c3aed);
+            animation: ringRotate 4s linear infinite;
+        }
+        @keyframes ringRotate { to { transform: rotate(360deg); } }
+        .photo-ring img { position: relative; z-index: 1; border-radius: 50%; border: 3px solid var(--bg); }
+
+        .particle { position: absolute; width: 3px; height: 3px; background: var(--accent); border-radius: 50%; opacity: 0.4; pointer-events: none; }
+
+        .section-divider { height: 1px; background: linear-gradient(to right, transparent, var(--card-border), transparent); }
+
+        .toast {
+            position: fixed; bottom: 30px; right: 30px; padding: 14px 24px; border-radius: 12px; z-index: 9999;
+            transform: translateY(100px); opacity: 0; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        .mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .mobile-menu.open { transform: translateX(0); }
+
+        .cert-card { transition: all 0.3s ease; }
+        .cert-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+
+        .achievement-badge { transition: all 0.3s ease; }
+        .achievement-badge:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(124, 58, 237, 0.2); }
+
+        .grid-pattern {
+            background-image: linear-gradient(var(--glass-border) 1px, transparent 1px), linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .noise::after {
+            content: ''; position: fixed; inset: 0; opacity: 0.015; pointer-events: none; z-index: 9998;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        *:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+            .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity: 1; transform: none; }
+        }
+
+        .contact-link { transition: all 0.3s ease; }
+        .contact-link:hover { color: var(--accent); transform: translateX(4px); }
+
+        .back-to-top { opacity: 0; pointer-events: none; transition: all 0.3s ease; }
+        .back-to-top.visible { opacity: 1; pointer-events: auto; }
+
+        .project-btn { transition: all 0.25s ease; }
+        .project-btn:hover { transform: translateY(-2px); }
+
+        @keyframes modalIn { from { opacity: 0; transform: scale(0.92) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+        .photo-fallback {
+            width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #1e1e4a, #2d1b69);
+        }
+    </style>
+</head>
+<body class="noise">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" role="navigation" aria-label="Main navigation">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <a href="#hero" class="font-heading font-bold text-xl tracking-tight" style="color: var(--fg);" aria-label="Home">
+                    <span class="gradient-text">A</span><span>K</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="nav-link text-sm font-medium" style="color: var(--muted);">About</a>
+                    <a href="#skills" class="nav-link text-sm font-medium" style="color: var(--muted);">Skills</a>
+                    <a href="#projects" class="nav-link text-sm font-medium" style="color: var(--muted);">Projects</a>
+                    <a href="#experience" class="nav-link text-sm font-medium" style="color: var(--muted);">Experience</a>
+                    <a href="#certifications" class="nav-link text-sm font-medium" style="color: var(--muted);">Certifications</a>
+                    <a href="#contact" class="nav-link text-sm font-medium" style="color: var(--muted);">Contact</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="themeToggle" class="w-10 h-10 rounded-xl flex items-center justify-center glass-light transition-all duration-300 hover:scale-110" aria-label="Toggle theme">
+                        <i class="fas fa-moon text-sm" style="color: var(--accent);" id="themeIcon"></i>
+                    </button>
+                    <button id="menuToggle" class="md:hidden w-10 h-10 rounded-xl flex items-center justify-center glass-light transition-all duration-300" aria-label="Open menu" aria-expanded="false">
+                        <i class="fas fa-bars text-sm" style="color: var(--fg);"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-72 h-full z-50" style="background: var(--bg); border-left: 1px solid var(--card-border);">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-10">
+                    <span class="font-heading font-bold text-lg gradient-text">Menu</span>
+                    <button id="menuClose" class="w-10 h-10 rounded-xl flex items-center justify-center glass-light" aria-label="Close menu">
+                        <i class="fas fa-times text-sm" style="color: var(--fg);"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <a href="#about" class="mobile-nav-link text-base font-medium py-2 px-4 rounded-lg transition-all duration-300" style="color: var(--muted);">About</a>
+                    <a href="#skills" class="mobile-nav-link text-base font-medium py-2 px-4 rounded-lg transition-all duration-300" style="color: var(--muted);">Skills</a>
+                    <a href="#projects" class="mobile-nav-link text-base font-medium py-2 px-4 rounded-lg transition-all duration-300" style="color: var(--muted);">Projects</a>
+                    <a href="#experience" class="mobile-nav-link text-base font-medium py-2 px-4 rounded-lg transition-all duration-300" style="color: var(--muted);">Experience</a>
+                    <a href="#certifications" class="mobile-nav-link text-base font-medium py-2 px-4 rounded-lg transition-all duration-300" style="color: var(--muted);">Certifications</a>
+                    <a href="#contact" class="mobile-nav-link text-base font-medium py-2 px-4 rounded-lg transition-all duration-300" style="color: var(--muted);">Contact</a>
+                </div>
+            </div>
+        </div>
+        <div id="menuOverlay" class="fixed inset-0 bg-black/50 z-40 hidden" aria-hidden="true"></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden pt-20">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="grid-pattern absolute inset-0 opacity-40"></div>
+        <div id="heroParticles" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+                <div class="flex-1 text-center lg:text-left">
+                    <div class="reveal" style="transition-delay: 0.1s;">
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium tracking-wide glass-light mb-6" style="color: var(--accent);">
+                            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                            Open to Opportunities
+                        </span>
+                    </div>
+                    <h1 class="reveal font-heading font-bold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-4" style="transition-delay: 0.2s;">
+                        Hi, I'm<br><span class="gradient-text">Arya Kharde</span>
+                    </h1>
+                    <p class="reveal font-heading font-semibold text-lg sm:text-xl mb-2" style="color: var(--fg); transition-delay: 0.3s;">
+                        Information Technology Engineer
+                    </p>
+                    <p class="reveal font-heading font-medium text-sm sm:text-base mb-6" style="color: var(--accent-light); transition-delay: 0.35s;">
+                        AI & Data Science Enthusiast &bull; Full-Stack Developer
+                    </p>
+                    <p class="reveal text-base sm:text-lg leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0" style="color: var(--muted); transition-delay: 0.4s;">
+                        I am an Information Technology Engineer passionate about Artificial Intelligence, Data Science, Machine Learning, and Full-Stack Development. I enjoy building scalable applications and innovative technology solutions that solve real-world problems.
+                    </p>
+                    <div class="reveal flex flex-wrap items-center gap-4 justify-center lg:justify-start" style="transition-delay: 0.5s;">
+                        <a href="Arya_resume.pdf" download class="btn-primary inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-white font-medium text-sm">
+                            <i class="fas fa-download text-xs"></i> Download Resume
+                        </a>
+                        <a href="#projects" class="btn-outline inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-medium text-sm">
+                            <i class="fas fa-code text-xs"></i> View Projects
+                        </a>
+                        <a href="#contact" class="btn-outline inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-medium text-sm">
+                            <i class="fas fa-envelope text-xs"></i> Contact Me
+                        </a>
+                    </div>
+                    <div class="reveal flex items-center gap-4 mt-8 justify-center lg:justify-start" style="transition-delay: 0.6s;">
+                        <a href="https://github.com/Aryakharde05" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg glass-light flex items-center justify-center transition-all duration-300 hover:scale-110" style="color: var(--muted);" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/arya-kharde-24k05A" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg glass-light flex items-center justify-center transition-all duration-300 hover:scale-110" style="color: var(--muted);" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="mailto:aaryakharde24@gmail.com" class="w-10 h-10 rounded-lg glass-light flex items-center justify-center transition-all duration-300 hover:scale-110" style="color: var(--muted);" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="reveal-scale flex-shrink-0" style="transition-delay: 0.4s;">
+                    <div class="photo-ring float">
+                        <img src="profile.jpeg" alt="Arya Kharde" class="w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <div class="photo-fallback w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72" style="display:none;">
+                            <div class="text-center">
+                                <i class="fas fa-user text-5xl mb-2" style="color: var(--accent-light);"></i>
+                                <p class="text-xs font-medium" style="color: var(--muted);">Photo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 reveal" style="transition-delay: 0.8s;">
+            <span class="text-xs font-medium" style="color: var(--muted);">Scroll Down</span>
+            <div class="w-5 h-8 rounded-full border-2 flex items-start justify-center p-1" style="border-color: var(--card-border);">
+                <div class="w-1 h-2 rounded-full animate-bounce" style="background: var(--accent);"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-24 sm:py-32 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="reveal inline-block text-xs font-semibold tracking-widest uppercase mb-4" style="color: var(--accent);">Get to Know Me</span>
+                <h2 class="reveal font-heading font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">About Me</h2>
+                <div class="reveal w-16 h-1 rounded-full mx-auto" style="background: var(--accent);"></div>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="reveal-left space-y-4">
+                    <div class="glass rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center" style="background: linear-gradient(135deg, #7c3aed, #a78bfa);"><i class="fas fa-microchip text-white text-lg"></i></div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-lg mb-1">Information Technology Engineer</h3>
+                            <p class="text-sm leading-relaxed" style="color: var(--muted);">Engineering professional with a strong academic foundation and hands-on project experience across multiple domains of technology.</p>
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center" style="background: linear-gradient(135deg, #8b5cf6, #c084fc);"><i class="fas fa-brain text-white text-lg"></i></div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-lg mb-1">AI & Data Science Enthusiast</h3>
+                            <p class="text-sm leading-relaxed" style="color: var(--muted);">Deeply interested in Machine Learning, Data Analytics, and building intelligent systems that create real-world impact.</p>
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center" style="background: linear-gradient(135deg, #6d28d9, #8b5cf6);"><i class="fas fa-code text-white text-lg"></i></div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-lg mb-1">Full-Stack Development</h3>
+                            <p class="text-sm leading-relaxed" style="color: var(--muted);">Strong foundation in software development with experience in React, Node.js, Java, and Python-based applications.</p>
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl flex-shrink-0 flex items-center justify-center" style="background: linear-gradient(135deg, #5b21b6, #7c3aed);"><i class="fas fa-rocket text-white text-lg"></i></div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-lg mb-1">Continuous Learner</h3>
+                            <p class="text-sm leading-relaxed" style="color: var(--muted);">Passionate about continuous learning, staying current with emerging technologies, and driving innovation through projects and certifications.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-right">
+                    <div class="glass rounded-2xl p-8">
+                        <h3 class="font-heading font-semibold text-xl mb-4 gradient-text">Professional Summary</h3>
+                        <p class="text-sm leading-relaxed mb-4" style="color: var(--muted);">I am an Information Technology Engineer with interests in Artificial Intelligence, Data Science, Machine Learning, and Software Development. I enjoy creating practical solutions using modern technologies and continuously expanding my skills through projects, internships, and certifications.</p>
+                        <p class="text-sm leading-relaxed mb-6" style="color: var(--muted);">From developing ML-based career recommendation systems to creating full-stack web applications, I bring a versatile technical perspective to every challenge. I thrive at the intersection of technology and problem-solving, leveraging data-driven approaches to build innovative solutions.</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center p-4 rounded-xl" style="background: var(--glass); border: 1px solid var(--glass-border);"><div class="font-heading font-bold text-2xl gradient-text">4+</div><div class="text-xs mt-1" style="color: var(--muted);">Projects Completed</div></div>
+                            <div class="text-center p-4 rounded-xl" style="background: var(--glass); border: 1px solid var(--glass-border);"><div class="font-heading font-bold text-2xl gradient-text">5+</div><div class="text-xs mt-1" style="color: var(--muted);">Certifications</div></div>
+                            <div class="text-center p-4 rounded-xl" style="background: var(--glass); border: 1px solid var(--glass-border);"><div class="font-heading font-bold text-2xl gradient-text">IBM</div><div class="text-xs mt-1" style="color: var(--muted);">SkillsBuild Intern</div></div>
+                            <div class="text-center p-4 rounded-xl" style="background: var(--glass); border: 1px solid var(--glass-border);"><div class="font-heading font-bold text-2xl gradient-text">ACM</div><div class="text-xs mt-1" style="color: var(--muted);">Committee Member</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Skills Section -->
+    <section id="skills" class="relative py-24 sm:py-32 overflow-hidden">
+        <div class="blob" style="width: 300px; height: 300px; background: radial-gradient(circle, #7c3aed, transparent 70%); top: 20%; right: -150px; opacity: 0.15;"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="reveal inline-block text-xs font-semibold tracking-widest uppercase mb-4" style="color: var(--accent);">What I Work With</span>
+                <h2 class="reveal font-heading font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">Technical Skills</h2>
+                <div class="reveal w-16 h-1 rounded-full mx-auto" style="background: var(--accent);"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Programming Languages -->
+                <div class="reveal glass rounded-2xl p-6 sm:p-8" style="transition-delay: 0.1s;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, #7c3aed, #a78bfa);"><i class="fas fa-terminal text-white text-sm"></i></div>
+                        <h3 class="font-heading font-semibold text-lg">Programming Languages</h3>
+                    </div>
+                    <div class="space-y-5">
+                        <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">Java</span><span class="text-xs font-medium" style="color: var(--accent);">85%</span></div><div class="h-2 rounded-full overflow-hidden" style="background: var(--glass); border: 1px solid var(--glass-border);"><div class="skill-bar-fill h-full rounded-full" style="background: linear-gradient(90deg, #7c3aed, #a78bfa);" data-width="85"></div></div></div>
+                        <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">Python</span><span class="text-xs font-medium" style="color: var(--accent);">80%</span></div><div class="h-2 rounded-full overflow-hidden" style="background: var(--glass); border: 1px solid var(--glass-border);"><div class="skill-bar-fill h-full rounded-full" style="background: linear-gradient(90deg, #7c3aed, #a78bfa);" data-width="80"></div></div></div>
+                        <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">JavaScript</span><span class="text-xs font-medium" style="color: var(--accent);">75%</span></div><div class="h-2 rounded-full overflow-hidden" style="background: var(--glass); border: 1px solid var(--glass-border);"><div class="skill-bar-fill h-full rounded-full" style="background: linear-gradient(90deg, #7c3aed, #a78bfa);" data-width="75"></div></div></div>
+                        <div><div class="flex justify-between mb-2"><span class="text-sm font-medium">SQL</span><span class="text-xs font-medium" style="color: var(--accent);">78%</span></div><div class="h-2 rounded-full overflow-hidden" style="background: var(--glass); border: 1px solid var(--glass-border);"><div class="skill-bar-fill h-full rounded-full" style="background: linear-gradient(90deg, #7c3aed, #a78bfa);" data-width="78"></div></div></div>
+                    </div>
+                </div>
+                <!-- Frontend -->
+                <div class="reveal glass rounded-2xl p-6 sm:p-8" style="transition-delay: 0.2s;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, #8b5cf6, #c084fc);"><i class="fas fa-palette text-white text-sm"></i></div>
+                        <h3 class="font-heading font-semibold text-lg">Frontend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3" id="frontendTechs"></div>
+                </div>
+                <!-- Backend -->
+                <div class="reveal glass rounded-2xl p-6 sm:p-8" style="transition-delay: 0.3s;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, #6d28d9, #8b5cf6);"><i class="fas fa-server text-white text-sm"></i></div>
+                        <h3 class="font-heading font-semibold text-lg">Backend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3" id="backendTechs"></div>
+                </div>
+                <!-- Database -->
+                <div class="reveal glass rounded-2xl p-6 sm:p-8" style="transition-delay: 0.35s;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, #5b21b6, #7c3aed);"><i class="fas fa-database text-white text-sm"></i></div>
+                        <h3 class="font-heading font-semibold text-lg">Database</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3" id="dbTechs"></div>
+                </div>
+                <!-- Tools -->
+                <div class="reveal glass rounded-2xl p-6 sm:p-8 md:col-span-2" style="transition-delay: 0.4s;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, #4c1d95, #6d28d9);"><i class="fas fa-tools text-white text-sm"></i></div>
+                        <h3 class="font-heading font-semibold text-lg">Tools & Platforms</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3" id="toolTechs"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Projects Section -->
+    <section id="projects" class="relative py-24 sm:py-32 overflow-hidden">
+        <div class="blob" style="width: 350px; height: 350px; background: radial-gradient(circle, #a78bfa, transparent 70%); bottom: 10%; left: -150px; opacity: 0.12;"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="reveal inline-block text-xs font-semibold tracking-widest uppercase mb-4" style="color: var(--accent);">What I've Built</span>
+                <h2 class="reveal font-heading font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">Featured Projects</h2>
+                <div class="reveal w-16 h-1 rounded-full mx-auto" style="background: var(--accent);"></div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-6 lg:gap-8" id="projectsGrid"></div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="relative py-24 sm:py-32 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="reveal inline-block text-xs font-semibold tracking-widest uppercase mb-4" style="color: var(--accent);">My Journey</span>
+                <h2 class="reveal font-heading font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">Experience & Education</h2>
+                <div class="reveal w-16 h-1 rounded-full mx-auto" style="background: var(--accent);"></div>
+            </div>
+            <div class="relative max-w-3xl mx-auto" id="timeline">
+                <div class="timeline-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="relative py-24 sm:py-32 overflow-hidden">
+        <div class="blob" style="width: 300px; height: 300px; background: radial-gradient(circle, #6d28d9, transparent 70%); top: 30%; right: -100px; opacity: 0.1;"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="reveal inline-block text-xs font-semibold tracking-widest uppercase mb-4" style="color: var(--accent);">Credentials</span>
+                <h2 class="reveal font-heading font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">Certifications</h2>
+                <div class="reveal w-16 h-1 rounded-full mx-auto" style="background: var(--accent);"></div>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="certsGrid"></div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="relative py-24 sm:py-32 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="reveal inline-block text-xs font-semibold tracking-widest uppercase mb-4" style="color: var(--accent);">Milestones</span>
+                <h2 class="reveal font-heading font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">Achievements</h2>
+                <div class="reveal w-16 h-1 rounded-full mx-auto" style="background: var(--accent);"></div>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-5" id="achievementsGrid"></div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-24 sm:py-32 overflow-hidden">
+        <div class="blob blob-1" style="top: auto; bottom: -100px; right: auto; left: -100px;"></div>
+        <div class="blob blob-2" style="bottom: auto; top: -80px; left: auto; right: -80px;"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="reveal inline-block text-xs font-semibold tracking-widest uppercase mb-4" style="color: var(--accent);">Let's Connect</span>
+                <h2 class="reveal font-heading font-bold text-3xl sm:text-4xl lg:text-5xl mb-4">Get In Touch</h2>
+                <div class="reveal w-16 h-1 rounded-full mx-auto" style="background: var(--accent);"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="reveal-left space-y-5">
+                    <p class="text-base leading-relaxed" style="color: var(--muted);">I'm actively looking for opportunities in Software Development, Data Science, and AI/ML roles. Feel free to reach out if you'd like to discuss potential collaborations or just connect.</p>
+                    <div class="space-y-4">
+                        <a href="mailto:aaryakharde24@gmail.com" class="contact-link flex items-center gap-4 p-4 glass rounded-xl">
+                            <div class="w-11 h-11 rounded-lg flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #7c3aed, #a78bfa);"><i class="fas fa-envelope text-white text-sm"></i></div>
+                            <div><div class="text-xs font-medium" style="color: var(--muted);">Email</div><div class="text-sm font-medium">aaryakharde24@gmail.com</div></div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/arya-kharde-24k05A" target="_blank" rel="noopener noreferrer" class="contact-link flex items-center gap-4 p-4 glass rounded-xl">
+                            <div class="w-11 h-11 rounded-lg flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #0077B5, #00a0dc);"><i class="fab fa-linkedin-in text-white text-sm"></i></div>
+                            <div><div class="text-xs font-medium" style="color: var(--muted);">LinkedIn</div><div class="text-sm font-medium">linkedin.com/in/arya-kharde-24k05A</div></div>
+                        </a>
+                        <a href="https://github.com/Aryakharde05" target="_blank" rel="noopener noreferrer" class="contact-link flex items-center gap-4 p-4 glass rounded-xl">
+                            <div class="w-11 h-11 rounded-lg flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #333, #555);"><i class="fab fa-github text-white text-sm"></i></div>
+                            <div><div class="text-xs font-medium" style="color: var(--muted);">GitHub</div><div class="text-sm font-medium">github.com/Aryakharde05</div></div>
+                        </a>
+                        <div class="contact-link flex items-center gap-4 p-4 glass rounded-xl" style="cursor: default;">
+                            <div class="w-11 h-11 rounded-lg flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #dc2626, #f87171);"><i class="fas fa-map-marker-alt text-white text-sm"></i></div>
+                            <div><div class="text-xs font-medium" style="color: var(--muted);">Location</div><div class="text-sm font-medium">Maharashtra, India</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-right">
+                    <form id="contactForm" class="glass rounded-2xl p-6 sm:p-8 space-y-5">
+                        <div><label for="name" class="block text-sm font-medium mb-2">Your Name</label><input type="text" id="name" name="name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl text-sm font-medium outline-none transition-all duration-300 focus:ring-2 focus:ring-grape-500" style="background: var(--glass); border: 1px solid var(--glass-border); color: var(--fg);"></div>
+                        <div><label for="email" class="block text-sm font-medium mb-2">Your Email</label><input type="email" id="email" name="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl text-sm font-medium outline-none transition-all duration-300 focus:ring-2 focus:ring-grape-500" style="background: var(--glass); border: 1px solid var(--glass-border); color: var(--fg);"></div>
+                        <div><label for="message" class="block text-sm font-medium mb-2">Message</label><textarea id="message" name="message" rows="4" required placeholder="Hello Arya, I'd like to discuss..." class="w-full px-4 py-3 rounded-xl text-sm font-medium outline-none transition-all duration-300 resize-none focus:ring-2 focus:ring-grape-500" style="background: var(--glass); border: 1px solid var(--glass-border); color: var(--fg);"></textarea></div>
+                        <button type="submit" class="btn-primary w-full py-3.5 rounded-xl text-white font-medium text-sm flex items-center justify-center gap-2"><i class="fas fa-paper-plane text-xs"></i> Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative py-12" style="border-top: 1px solid var(--card-border);">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <a href="#hero" class="font-heading font-bold text-xl tracking-tight"><span class="gradient-text">A</span><span>K</span></a>
+                    <p class="text-xs mt-2" style="color: var(--muted);">Designed & Built by Arya Kharde</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="https://github.com/Aryakharde05" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg glass-light flex items-center justify-center transition-all duration-300 hover:scale-110" style="color: var(--muted);" aria-label="GitHub"><i class="fab fa-github text-sm"></i></a>
+                    <a href="https://www.linkedin.com/in/arya-kharde-24k05A" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg glass-light flex items-center justify-center transition-all duration-300 hover:scale-110" style="color: var(--muted);" aria-label="LinkedIn"><i class="fab fa-linkedin-in text-sm"></i></a>
+                    <a href="mailto:aaryakharde24@gmail.com" class="w-9 h-9 rounded-lg glass-light flex items-center justify-center transition-all duration-300 hover:scale-110" style="color: var(--muted);" aria-label="Email"><i class="fas fa-envelope text-sm"></i></a>
+                </div>
+                <p class="text-xs" style="color: var(--muted);">&copy; 2027 Arya Kharde. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="back-to-top fixed bottom-8 right-8 w-12 h-12 rounded-xl btn-primary flex items-center justify-center z-40 shadow-lg" aria-label="Back to top"><i class="fas fa-arrow-up text-white text-sm"></i></button>
+
+    <!-- Toast -->
+    <div id="toast" class="toast glass rounded-xl text-sm font-medium" style="color: var(--fg);"><span id="toastMsg"></span></div>
+
+    <script>
+        var frontendTechs = [
+            { name: 'React.js', icon: 'fab fa-react' },
+            { name: 'HTML5', icon: 'fab fa-html5' },
+            { name: 'CSS3', icon: 'fab fa-css3-alt' },
+            { name: 'Bootstrap', icon: 'fab fa-bootstrap' },
+        ];
+        var backendTechs = [
+            { name: 'Node.js', icon: 'fab fa-node-js' },
+            { name: 'Express.js', icon: 'fas fa-server' },
+        ];
+        var dbTechs = [{ name: 'MySQL', icon: 'fas fa-database' }];
+        var toolTechs = [
+            { name: 'Git', icon: 'fab fa-git-alt' },
+            { name: 'GitHub', icon: 'fab fa-github' },
+            { name: 'VS Code', icon: 'fas fa-code' },
+            { name: 'AWS', icon: 'fab fa-aws' },
+            { name: 'Jupyter Notebook', icon: 'fas fa-book-open' },
+        ];
+        var projects = [
+            { title: 'Career Advisor', subtitle: 'Machine Learning Based', description: 'Personalized career recommendation system that analyzed 1000+ user inputs to provide data-driven career path suggestions using ML algorithms.', tech: ['Python', 'Scikit-learn', 'Pandas', 'NumPy'], icon: 'fas fa-robot', gradient: 'linear-gradient(135deg, #7c3aed, #a78bfa)', github: 'https://github.com/Aryakharde05', demo: '' },
+            { title: 'Book Rental Platform', subtitle: 'Full-Stack Web Application', description: 'A comprehensive platform for buying, selling, and renting books with user authentication, inventory management, and a clean responsive interface.', tech: ['React.js', 'Node.js', 'Express.js', 'MySQL'], icon: 'fas fa-book', gradient: 'linear-gradient(135deg, #8b5cf6, #c084fc)', github: 'https://github.com/Aryakharde05', demo: '' },
+            { title: 'College Event Management', subtitle: 'Desktop Application', description: 'Java Swing-based system for managing college events including registration, scheduling, participant tracking, and event analytics.', tech: ['Java', 'Java Swing', 'MySQL', 'JDBC'], icon: 'fas fa-calendar-alt', gradient: 'linear-gradient(135deg, #6d28d9, #8b5cf6)', github: 'https://github.com/Aryakharde05', demo: '' },
+            { title: 'CafeCloud Management System', subtitle: 'Web Application', description: 'A web-based cafe management platform featuring order management, billing, inventory tracking, and customer-focused operations.', tech: ['React.js', 'Node.js', 'MySQL'], icon: 'fas fa-coffee', gradient: 'linear-gradient(135deg, #5b21b6, #7c3aed)', github: 'https://github.com/Aryakharde05', demo: '' },
+        ];
+        var timelineData = [
+            { type: 'experience', title: 'IBM SkillsBuild Academic Intern', org: 'IBM', period: '2024', description: 'Completed industry-focused internship in Generative AI and Cloud Computing. Gained hands-on experience with generative AI fundamentals, cloud computing concepts, industry-oriented projects, and earned professional certification.', icon: 'fas fa-briefcase' },
+            { type: 'education', title: 'Bachelor of Engineering in Information Technology', org: 'University of Mumbai', period: '2023 – 2027', description: 'Pursuing BE in Information Technology with a strong focus on AI/ML, Data Science, and Full-Stack Development. Active in ACM committee, hackathons, and technical initiatives.', icon: 'fas fa-university' },
+            { type: 'education', title: 'Higher Secondary Education (HSC)', org: 'Maharashtra State Board', period: '2021 – 2023', description: 'Completed Higher Secondary Certificate with Science stream, building the foundation for engineering studies and technology exploration.', icon: 'fas fa-school' },
+        ];
+        var certifications = [
+            { name: 'IBM SkillsBuild GenAI & Cloud Computing', issuer: 'IBM', icon: 'fas fa-cloud' },
+            { name: 'Introduction to Data Science', issuer: 'Online Platform', icon: 'fas fa-chart-bar' },
+            { name: 'Computer Network & Internet Security', issuer: 'Online Platform', icon: 'fas fa-shield-alt' },
+            { name: 'Data Mining with Python', issuer: 'Online Platform', icon: 'fas fa-hammer' },
+            { name: 'Deloitte Data Analytics Virtual Experience', issuer: 'Deloitte', icon: 'fas fa-chart-pie' },
+        ];
+        var achievements = [
+            { title: 'ACM Committee Member', icon: 'fas fa-users', color: '#7c3aed' },
+            { title: 'NSS Volunteer', icon: 'fas fa-hand-holding-heart', color: '#a78bfa' },
+            { title: 'Smart India Hackathon', icon: 'fas fa-trophy', color: '#c084fc' },
+            { title: 'Multiple Projects', icon: 'fas fa-project-diagram', color: '#6d28d9' },
+        ];
+
+        function renderTechTags(id, data) {
+            var c = document.getElementById(id);
+            data.forEach(function(t) {
+                var d = document.createElement('div');
+                d.className = 'flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 cursor-default hover:scale-105';
+                d.style.cssText = 'background: var(--glass); border: 1px solid var(--glass-border); color: var(--fg);';
+                d.innerHTML = '<i class="' + t.icon + ' text-xs" style="color: var(--accent);"></i>' + t.name;
+                c.appendChild(d);
+            });
+        }
+
+        function renderProjects() {
+            var g = document.getElementById('projectsGrid');
+            projects.forEach(function(p, i) {
+                var card = document.createElement('article');
+                card.className = 'project-card reveal-scale glass rounded-2xl overflow-hidden';
+                card.style.transitionDelay = (i * 0.1) + 's';
+                var th = p.tech.map(function(t) { return '<span class="px-3 py-1 rounded-lg text-xs font-medium" style="background: var(--glass); border: 1px solid var(--glass-border); color: var(--accent-light);">' + t + '</span>'; }).join('');
+                var btns = '<div class="flex flex-wrap gap-2 mt-5 pt-5" style="border-top: 1px solid var(--glass-border);">';
+                btns += '<a href="' + p.github + '" target="_blank" rel="noopener noreferrer" class="project-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium" style="background: var(--glass); border: 1px solid var(--glass-border); color: var(--fg);"><i class="fab fa-github text-xs" style="color: var(--accent);"></i>GitHub</a>';
+                if (p.demo) btns += '<a href="' + p.demo + '" target="_blank" rel="noopener noreferrer" class="project-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium" style="background: var(--glass); border: 1px solid var(--glass-border); color: var(--fg);"><i class="fas fa-external-link-alt text-xs" style="color: var(--accent);"></i>Live Demo</a>';
+                btns += '<button onclick="showProjectDetail(\'' + p.title.replace(/'/g, "\\'") + '\')" class="project-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium" style="background: var(--glass); border: 1px solid var(--glass-border); color: var(--fg);"><i class="fas fa-info-circle text-xs" style="color: var(--accent);"></i>View Details</button>';
+                btns += '</div>';
+                card.innerHTML = '<div class="h-2" style="background:' + p.gradient + ';"></div><div class="p-6 sm:p-7"><div class="flex items-start justify-between mb-4"><div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:' + p.gradient + ';"><i class="' + p.icon + ' text-white text-lg"></i></div><span class="text-xs font-medium px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--glass-border); color: var(--muted);">' + p.subtitle + '</span></div><h3 class="font-heading font-semibold text-lg mb-3">' + p.title + '</h3><p class="text-sm leading-relaxed mb-5" style="color: var(--muted);">' + p.description + '</p><div class="flex flex-wrap gap-2">' + th + '</div>' + btns + '</div>';
+                g.appendChild(card);
+            });
+        }
+
+        function renderTimeline() {
+            var c = document.getElementById('timeline');
+            timelineData.forEach(function(item, i) {
+                var isL = i % 2 === 0;
+                var e = document.createElement('div');
+                e.className = 'relative pl-12 md:pl-0 mb-12 reveal';
+                e.style.transitionDelay = (i * 0.15) + 's';
+                var cc = isL ? 'md:pr-[calc(50%+30px)] md:text-right' : 'md:pl-[calc(50%+30px)]';
+                var fj = isL ? 'md:justify-end' : '';
+                e.innerHTML = '<div class="timeline-dot" style="top:24px;"></div><div class="' + cc + '"><div class="glass rounded-2xl p-6"><div class="flex items-center gap-3 mb-3 ' + fj + '"><div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);"><i class="' + item.icon + ' text-white text-xs"></i></div><span class="text-xs font-semibold px-3 py-1 rounded-full" style="background:var(--glass);border:1px solid var(--glass-border);color:var(--accent);">' + item.period + '</span></div><h3 class="font-heading font-semibold text-lg mb-1">' + item.title + '</h3><p class="text-sm font-medium mb-3" style="color:var(--accent-light);">' + item.org + '</p><p class="text-sm leading-relaxed" style="color:var(--muted);">' + item.description + '</p></div></div>';
+                c.appendChild(e);
+            });
+        }
+
+        function renderCerts() {
+            var g = document.getElementById('certsGrid');
+            certifications.forEach(function(c, i) {
+                var d = document.createElement('div');
+                d.className = 'cert-card glass rounded-2xl p-6 reveal-scale';
+                d.style.transitionDelay = (i * 0.1) + 's';
+                d.innerHTML = '<div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);"><i class="' + c.icon + ' text-white text-sm"></i></div><h3 class="font-heading font-semibold text-base mb-2 leading-snug">' + c.name + '</h3><p class="text-xs font-medium" style="color:var(--accent);">' + c.issuer + '</p>';
+                g.appendChild(d);
+            });
+        }
+
+        function renderAchievements() {
+            var g = document.getElementById('achievementsGrid');
+            achievements.forEach(function(a, i) {
+                var d = document.createElement('div');
+                d.className = 'achievement-badge glass rounded-2xl p-6 text-center reveal-scale';
+                d.style.transitionDelay = (i * 0.1) + 's';
+                d.innerHTML = '<div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:' + a.color + '20;border:1px solid ' + a.color + '40;"><i class="' + a.icon + ' text-xl" style="color:' + a.color + ';"></i></div><h3 class="font-heading font-semibold text-sm leading-snug">' + a.title + '</h3>';
+                g.appendChild(d);
+            });
+        }
+
+        function showProjectDetail(title) {
+            var p = projects.find(function(x) { return x.title === title; });
+            if (!p) return;
+            var ex = document.getElementById('projectModal');
+            if (ex) ex.remove();
+            var tl = p.tech.map(function(t) { return '<span class="px-3 py-1.5 rounded-lg text-xs font-medium" style="background:var(--glass);border:1px solid var(--glass-border);color:var(--accent-light);">' + t + '</span>'; }).join('');
+            var m = document.createElement('div');
+            m.id = 'projectModal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', p.title + ' details');
+            m.style.cssText = 'position:fixed;inset:0;z-index:9990;display:flex;align-items:center;justify-content:center;padding:1rem;';
+            m.innerHTML = '<div style="position:absolute;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);" onclick="closeProjectModal()"></div><div class="glass rounded-2xl p-6 sm:p-8 max-w-lg w-full relative" style="max-height:90vh;overflow-y:auto;animation:modalIn 0.3s ease;"><button onclick="closeProjectModal()" class="absolute top-4 right-4 w-9 h-9 rounded-lg flex items-center justify-center" style="background:var(--glass);border:1px solid var(--glass-border);color:var(--fg);" aria-label="Close"><i class="fas fa-times text-sm"></i></button><div class="w-14 h-14 rounded-xl flex items-center justify-center mb-5" style="background:' + p.gradient + ';"><i class="' + p.icon + ' text-white text-xl"></i></div><span class="text-xs font-medium px-3 py-1 rounded-full inline-block mb-3" style="background:var(--glass);border:1px solid var(--glass-border);color:var(--muted);">' + p.subtitle + '</span><h3 class="font-heading font-bold text-xl mb-4">' + p.title + '</h3><p class="text-sm leading-relaxed mb-6" style="color:var(--muted);">' + p.description + '</p><h4 class="font-heading font-semibold text-sm mb-3" style="color:var(--accent);">Tech Stack</h4><div class="flex flex-wrap gap-2 mb-6">' + tl + '</div><div class="flex flex-wrap gap-3"><a href="' + p.github + '" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white font-medium text-sm"><i class="fab fa-github text-xs"></i>View on GitHub</a>' + (p.demo ? '<a href="' + p.demo + '" target="_blank" rel="noopener noreferrer" class="btn-outline inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-sm"><i class="fas fa-external-link-alt text-xs"></i>Live Demo</a>' : '') + '</div></div>';
+            document.body.appendChild(m);
+            document.body.style.overflow = 'hidden';
+            m.querySelector('button').focus();
+        }
+
+        function closeProjectModal() {
+            var m = document.getElementById('projectModal');
+            if (m) { m.remove(); document.body.style.overflow = ''; }
+        }
+
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeProjectModal(); });
+
+        function createHeroParticles() {
+            var c = document.getElementById('heroParticles');
+            for (var i = 0; i < 20; i++) {
+                var p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = Math.random() * 100 + '%';
+                var s = (Math.random() * 3 + 1) + 'px';
+                p.style.width = s; p.style.height = s;
+                p.style.opacity = Math.random() * 0.3 + 0.1;
+                p.style.animation = 'float ' + (Math.random() * 4 + 3) + 's ease-in-out infinite';
+                p.style.animationDelay = -Math.random() * 4 + 's';
+                c.appendChild(p);
+            }
+        }
+
+        function initScrollReveal() {
+            var obs = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        entry.target.querySelectorAll('.skill-bar-fill').forEach(function(bar) {
+                            var w = bar.getAttribute('data-width');
+                            if (w) { bar.style.width = w + '%'; bar.classList.add('animate'); }
+                        });
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+            document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(function(el) { obs.observe(el); });
+        }
+
+        function initNavbar() {
+            var nb = document.getElementById('navbar');
+            window.addEventListener('scroll', function() {
+                var sy = window.scrollY;
+                if (sy > 50) { nb.style.background = 'var(--card)'; nb.style.backdropFilter = 'blur(20px)'; nb.style.webkitBackdropFilter = 'blur(20px)'; nb.style.borderBottom = '1px solid var(--card-border)'; }
+                else { nb.style.background = 'transparent'; nb.style.backdropFilter = 'none'; nb.style.webkitBackdropFilter = 'none'; nb.style.borderBottom = '1px solid transparent'; }
+                document.querySelectorAll('section[id]').forEach(function(sec) {
+                    var t = sec.offsetTop - 120, b = t + sec.offsetHeight;
+                    var lk = document.querySelector('.nav-link[href="#' + sec.id + '"]');
+                    if (lk) { if (sy >= t && sy < b) { lk.classList.add('active'); lk.style.color = 'var(--accent)'; } else { lk.classList.remove('active'); lk.style.color = 'var(--muted)'; } }
+                });
+                var btn = document.getElementById('backToTop');
+                if (sy > 500) btn.classList.add('visible'); else btn.classList.remove('visible');
+            });
+            document.getElementById('backToTop').addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        }
+
+        function initMobileMenu() {
+            var tg = document.getElementById('menuToggle'), cl = document.getElementById('menuClose'), mn = document.getElementById('mobileMenu'), ov = document.getElementById('menuOverlay');
+            var lks = mn.querySelectorAll('.mobile-nav-link');
+            function open() { mn.classList.add('open'); ov.classList.remove('hidden'); tg.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; }
+            function close() { mn.classList.remove('open'); ov.classList.add('hidden'); tg.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
+            tg.addEventListener('click', open); cl.addEventListener('click', close); ov.addEventListener('click', close);
+            lks.forEach(function(l) { l.addEventListener('click', close); });
+        }
+
+        function initThemeToggle() {
+            var btn = document.getElementById('themeToggle'), icon = document.getElementById('themeIcon'), html = document.documentElement;
+            if (localStorage.getItem('theme') === 'light') { html.classList.remove('dark'); html.classList.add('light'); icon.className = 'fas fa-sun text-sm'; }
+            btn.addEventListener('click', function() {
+                if (html.classList.contains('dark')) { html.classList.remove('dark'); html.classList.add('light'); icon.className = 'fas fa-sun text-sm'; localStorage.setItem('theme', 'light'); }
+                else { html.classList.remove('light'); html.classList.add('dark'); icon.className = 'fas fa-moon text-sm'; localStorage.setItem('theme', 'dark'); }
+            });
+        }
+
+        function initContactForm() {
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                var n = document.getElementById('name').value.trim(), em = document.getElementById('email').value.trim(), msg = document.getElementById('message').value.trim();
+                if (!n || !em || !msg) { showToast('Please fill in all fields.'); return; }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { showToast('Please enter a valid email address.'); return; }
+                showToast('Message sent successfully! I\'ll get back to you soon.');
+                this.reset();
+            });
+        }
+
+        var toastTimeout = null;
+        function showToast(msg) {
+            var t = document.getElementById('toast'), m = document.getElementById('toastMsg');
+            m.textContent = msg; t.classList.add('show');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(function() { t.classList.remove('show'); }, 3500);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTechTags('frontendTechs', frontendTechs);
+            renderTechTags('backendTechs', backendTechs);
+            renderTechTags('dbTechs', dbTechs);
+            renderTechTags('toolTechs', toolTechs);
+            renderProjects(); renderTimeline(); renderCerts(); renderAchievements(); createHeroParticles();
+            initScrollReveal(); initNavbar(); initMobileMenu(); initThemeToggle(); initContactForm();
+            window.dispatchEvent(new Event('scroll'));
+        });
+    </script>
+</body>
+</html>
